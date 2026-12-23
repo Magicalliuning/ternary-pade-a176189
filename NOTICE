@@ -1,0 +1,27 @@
+NOTICE — TernaryPadeA176189
+============================
+
+This package is a pure classical Mathlib 4 formalization (`ZERO OAI`,
+`ZERO TauCeti`, `ZERO megatheorem`, `ZERO abc` hypothesis).
+
+Upstream attribution:
+
+1. `google-deepmind/formal-papers` (Apache License, Version 2.0; see `LICENSE`)
+   - `HalfPadeCore.lean` adapts rational binomial / half-integer Padé core
+     lemmas from:
+     - `PaperLib/NumberTheory/UnitEquation/EvertsePade.lean`
+       (`ratChoose`, `ratChoose_succ`, `ratChoose_natCast`, `ratChoose_add`)
+     - `PaperLib/NumberTheory/Diophantine/HalfIntegerPade.lean`
+       (`halfPoch`, `padeP`, `padeQ`, `pade_X_pow_dvd`, `abs_evalQ_rat_le`,
+        `halfPoch_natAbs_*`, `sq_three_mul_add_one_eleven_pow_lt`)
+   - Ported to Lean `v4.35.0-rc2` and extended with odd-prime homogenized
+     `[3m/m]` `p`-adic Padé polynomials (`padePStar`, `padeQStar`), explicit
+     height bounds, and the odd-prime valuation selector
+     `exists_pade_param_odd_prime`.
+
+2. Xuda Ye, `arXiv:2610.10660` (CC BY 4.0)
+   - Upstream mathematical proof structure underlying `HalfIntegerPade.lean`.
+
+3. Mathlib4 (`leanprover-community/mathlib4`)
+   - Pinned revision: `065356127b1dc0016f66b7283ce0ce2c4055aa55`
+   - Lean toolchain: `leanprover/lean4:v4.35.0-rc2`

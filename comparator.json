@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TernaryPadeA176189.odd_prime_trinomial_sq_elim_of_pade_bounds",
+    "TernaryPadeA176189.odd_prime_trinomial_sq_pade_bound",
+    "TernaryPadeA176189.ternary_trinomial_sq_pade_bound",
+    "TernaryPadeA176189.odd_prime_wt4_even_c_asymmetric_pade_bound",
+    "TernaryPadeA176189.base9_wt4_beats_four_thirds",
+    "TernaryPadeA176189.pell_binomial_pade_identity"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

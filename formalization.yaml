@@ -1,0 +1,110 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "TernaryPadeA176189: Pure Classical p-Adic Half-Integer Pade Elimination"
+  description: >-
+    A standalone pure classical Mathlib 4 (Lean v4.35.0-rc2) formalization of
+    odd-prime homogenized [3m/m] p-adic half-integer Pade elimination theorems
+    for base-p trinomial squares (a < 29*b for all odd primes p ≥ 3, b ≥ 12)
+    and base-9 weight-4 squares (improving the elementary (4/3)*B barrier to
+    (5/4)*B for A ≥ 6, (6/5)*B for A ≥ 12, and asymptotically (128/111)*B).
+    Uses zero OAI, zero TauCeti, zero abc hypothesis, zero megatheorem, and
+    zero MirrorDigits assumption.
+  authors:
+    - "Liuning Peng"
+  responsible_maintainers:
+    - "Liuning Peng (GitHub: Magicalliuning)"
+  license: "Apache-2.0"
+
+sources:
+  - title: "google-deepmind/formal-papers (EvertsePade.lean, HalfIntegerPade.lean)"
+    id: "https://github.com/google-deepmind/formal-papers"
+    type: "code repository"
+    location: "PaperLib/NumberTheory/UnitEquation/EvertsePade.lean and PaperLib/NumberTheory/Diophantine/HalfIntegerPade.lean"
+    relationship: "adapts"
+    note: >-
+      Supplies the rational binomial and half-integer Pade core ported to Lean
+      v4.35.0-rc2 and extended in HalfPadeCore.lean with odd-prime homogenized
+      (padePStar, padeQStar) bounds and exists_pade_param_odd_prime.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+  - title: "arXiv:2610.10660"
+    authors:
+      - "Xuda Ye"
+    id: "https://arxiv.org/abs/2610.10660"
+    type: "preprint"
+    relationship: "builds-on"
+    note: "Upstream mathematical proof structure underlying HalfIntegerPade.lean."
+    license: "CC BY 4.0"
+    author_endorsement: "not-contacted"
+
+  - title: "OEIS A176189"
+    id: "https://oeis.org/A176189"
+    type: "web post"
+    relationship: "complements"
+    note: "Ternary square digit-restriction context motivating the p = 3 and base-9 specializations."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/Magicalliuning/ternary-pade-a176189"
+    relationship: "formalizes"
+    note: "Public repository containing the verified Lean package, paper, and comparator configuration."
+  - id: "https://github.com/Magicalliuning/a402459-short-order-abc"
+    relationship: "complements"
+    note: "Companion abc-based unconditional finiteness formalization for A402459 short-order cells."
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11A63"
+    - "11D61"
+    - "11J61"
+    - "41A21"
+
+status:
+  scope: >-
+    Six pure classical Mathlib 4 theorems covering general odd-prime p-adic Pade
+    elimination, the uniform odd-prime trinomial square bound a < 29*b (b ≥ 12),
+    its p = 3 specialization, an asymmetric weight-4 bound for
+    R^2 = 1 + p^a + p^b + p^(2*C), the base-9 weight-4 improvement beating
+    (4/3)*B, and the exact Pell binomial Pade identity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "TernaryPadeA176189.odd_prime_trinomial_sq_elim_of_pade_bounds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TernaryPadeA176189.odd_prime_trinomial_sq_pade_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TernaryPadeA176189.ternary_trinomial_sq_pade_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TernaryPadeA176189.odd_prime_wt4_even_c_asymmetric_pade_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TernaryPadeA176189.base9_wt4_beats_four_thirds"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "TernaryPadeA176189.pell_binomial_pade_identity"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"

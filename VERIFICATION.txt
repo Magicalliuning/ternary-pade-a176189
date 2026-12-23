@@ -1,0 +1,60 @@
+TernaryPadeA176189 — Verification Transcript (Sanitized)
+==========================================================
+
+Toolchain: leanprover/lean4:v4.35.0-rc2
+Mathlib rev: 065356127b1dc0016f66b7283ce0ce2c4055aa55
+
+Note: `lake comparator` was invoked with `--inadvisably-no-sandbox` because
+`bwrap` is unavailable on the build host. Both `nanoda` and the Lean default
+kernel independently accepted the exported solution.
+
+=== Gate 1: lake build --fail-fast HalfPadeCore Challenge Solution ===
+[1587/1602] Replayed Challenge
+warning: Challenge.lean:25:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+warning: Challenge.lean:43:8: declaration uses `sorry`
+warning: Challenge.lean:49:8: declaration uses `sorry`
+warning: Challenge.lean:57:8: declaration uses `sorry`
+warning: Challenge.lean:63:8: declaration uses `sorry`
+[1601/1602] Built Solution (10s)
+Build completed successfully (1602 jobs).
+
+=== Gate 2: comment-stripped forbidden token scan ===
+Pattern: \b(sorry|admit|axiom|native_decide)\b
+  HalfPadeCore.lean: forbidden code tokens = []
+  Solution.lean: forbidden code tokens = []
+PASS: zero forbidden tokens in Track B code
+
+=== Gate 3: #print axioms ===
+'TernaryPadeA176189.odd_prime_trinomial_sq_elim_of_pade_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TernaryPadeA176189.odd_prime_trinomial_sq_pade_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryPadeA176189.ternary_trinomial_sq_pade_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryPadeA176189.odd_prime_wt4_even_c_asymmetric_pade_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TernaryPadeA176189.base9_wt4_beats_four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryPadeA176189.pell_binomial_pade_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+=== Gate 4: lake comparator --inadvisably-no-sandbox ===
+WARNING: Sandbox disabled, this run is not trustworthy.
+Resolving dependencies
+Building Challenge
+[743/744] Replayed Challenge
+warning: Challenge.lean:25:8: declaration uses `sorry`
+warning: Challenge.lean:35:8: declaration uses `sorry`
+warning: Challenge.lean:43:8: declaration uses `sorry`
+warning: Challenge.lean:49:8: declaration uses `sorry`
+warning: Challenge.lean:57:8: declaration uses `sorry`
+warning: Challenge.lean:63:8: declaration uses `sorry`
+Build completed successfully (744 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TernaryPadeA176189.odd_prime_trinomial_sq_elim_of_pade_bounds, TernaryPadeA176189.odd_prime_trinomial_sq_pade_bound, TernaryPadeA176189.ternary_trinomial_sq_pade_bound, TernaryPadeA176189.odd_prime_wt4_even_c_asymmetric_pade_bound, TernaryPadeA176189.base9_wt4_beats_four_thirds, TernaryPadeA176189.pell_binomial_pade_identity, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+Building Solution
+Build completed successfully (1599 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, TernaryPadeA176189.odd_prime_trinomial_sq_elim_of_pade_bounds, TernaryPadeA176189.odd_prime_trinomial_sq_pade_bound, TernaryPadeA176189.ternary_trinomial_sq_pade_bound, TernaryPadeA176189.odd_prime_wt4_even_c_asymmetric_pade_bound, TernaryPadeA176189.base9_wt4_beats_four_thirds, TernaryPadeA176189.pell_binomial_pade_identity, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+Running nanoda kernel on solution
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
